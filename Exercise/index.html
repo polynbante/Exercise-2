@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Helping Hands brings food, education, and care to families who need support.">
+  <title>Helping Hands | Small Acts, Real Change</title>
+  <style>
+    :root {
+      --green: #286653;
+      --green-dark: #194638;
+      --cream: #f7f5ee;
+      --orange: #e9a45b;
+      --ink: #26332e;
+      --muted: #66736d;
+      --white: #fff;
+      --shadow: 0 12px 32px rgba(30, 60, 48, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .hero {
+      min-height: 470px;
+      padding: 24px max(6%, calc((100% - 1120px) / 2)) 76px;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 82% 24%, rgba(233,164,91,.38), transparent 23%),
+        linear-gradient(125deg, rgba(25,70,56,.97), rgba(40,102,83,.88)),
+        var(--green);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      max-width: 1120px;
+      margin: 0 auto 90px;
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: .2px; }
+    #menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    #menu a {
+      text-decoration: none;
+      font-weight: 600;
+      opacity: .94;
+    }
+    #menu a:hover { color: #ffd39e; }
+    #menuBtn {
+      display: none;
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 8px;
+      background: transparent;
+      color: white;
+      padding: 8px 13px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .hero-content { max-width: 1120px; margin: auto; }
+    .eyebrow {
+      color: #ffd39e;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .78rem;
+    }
+    h1 {
+      max-width: 650px;
+      margin: 12px 0;
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      line-height: 1.05;
+    }
+    .hero p { max-width: 570px; color: rgba(255,255,255,.88); font-size: 1.1rem; }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      background: var(--orange);
+      color: #2c332e;
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-2px); background: #f3b875; }
+    main { width: min(1120px, 88%); margin: -35px auto 70px; }
+    section { scroll-margin-top: 24px; }
+    .panel {
+      position: relative;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 72px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .help-item { padding: 8px 12px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 24px; color: var(--green-dark); }
+    h3 { margin: 12px 0 5px; }
+    p { margin-top: 6px; }
+    .muted { color: var(--muted); }
+    #causes { margin-bottom: 76px; }
+    article {
+      overflow: hidden;
+      border-radius: 14px;
+      background: white;
+      box-shadow: var(--shadow);
+      padding-bottom: 18px;
+    }
+    article h3, article p { margin-left: 18px; margin-right: 18px; }
+    .photo {
+      min-height: 165px;
+      display: grid;
+      place-items: center;
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, #d9eadf, #f5d7b5);
+    }
+    .photo.school { background: linear-gradient(135deg, #dce9f6, #f4e2bd); }
+    .photo.water { background: linear-gradient(135deg, #cce9ee, #dce8f7); }
+    .photo.meals { background: linear-gradient(135deg, #f4dfc9, #e8c4a7); }
+    .story {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 42px;
+      padding: 30px;
+      border-radius: 16px;
+      background: #e7eee8;
+    }
+    .story .photo { min-height: 240px; border-radius: 12px; background: linear-gradient(135deg, #b7d2c2, #f2d4ae); }
+    footer {
+      padding: 25px 6%;
+      text-align: center;
+      background: var(--green-dark);
+      color: white;
+    }
+    @media (max-width: 720px) {
+      nav { margin-bottom: 70px; flex-wrap: wrap; }
+      #menuBtn { display: inline-block; }
+      #menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 0 4px;
+      }
+      #menu.open { display: flex; }
+      .grid { grid-template-columns: 1fr; }
+      main { width: min(92%, 560px); }
+      .panel { padding: 20px; margin-bottom: 55px; }
+      .story { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+      .story .photo { min-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Helping Hands home" style="text-decoration:none;color:inherit">Helping Hands</a>
+      <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <div id="menu">
+        <a href="#help">What we do</a>
+        <a href="#causes">Causes</a>
+        <a href="#story">Our story</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <div class="eyebrow">Together, we can make a difference</div>
+      <h1>Small acts, real change</h1>
+      <p>Join us in bringing food, learning and care to families who need it.</p>
+      <a class="btn" href="#causes">Support our causes</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="help" class="grid panel" aria-label="Our services">
+      <div class="help-item">
+        <h3>🍲 Food</h3>
+        <p class="muted">Healthy meals for children.</p>
+      </div>
+      <div class="help-item">
+        <h3>📚 Education</h3>
+        <p class="muted">Books and school supplies.</p>
+      </div>
+      <div class="help-item">
+        <h3>🩺 Medical</h3>
+        <p class="muted">Basic check-ups and medicine.</p>
+      </div>
+    </section>
+
+    <section id="causes">
+      <h2>Featured causes</h2>
+      <div class="grid">
+        <article>
+          <div class="photo school" aria-hidden="true">🎒</div>
+          <h3>School kits</h3>
+          <p class="muted">Help a child start the school year ready.</p>
+        </article>
+        <article>
+          <div class="photo water" aria-hidden="true">💧</div>
+          <h3>Clean water</h3>
+          <p class="muted">Bring safe water closer to homes.</p>
+        </article>
+        <article>
+          <div class="photo meals" aria-hidden="true">🥣</div>
+          <h3>Community meals</h3>
+          <p class="muted">Share warm food every weekend.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="story">
+      <div class="photo" aria-hidden="true">🤝</div>
+      <div>
+        <div class="eyebrow" style="color:var(--green)">Our impact</div>
+        <h2>How you’re changing lives</h2>
+        <p>Every gift of time or money helps a family. Together, we can build a caring community where everyone has the chance to learn, stay healthy, and thrive.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; <span id="year"></span> Helping Hands. Made with care.</footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+
+    menuBtn.addEventListener('click', function () {
+      const isOpen = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        menu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
