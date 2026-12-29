@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Light Bulb ON and OFF</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+        }
+
+        img {
+            width: 150px;
+            height: 200px;
+            object-fit: contain;
+            display: block;
+            margin: 25px auto;
+        }
+
+        #status {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+
+        button {
+            background-color: #263238;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #455a64;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img id="bulb" src="bulb-off.svg" alt="Light Bulb">
+
+        <p id="status">Status: OFF</p>
+
+        <button id="switch" onclick="toggleLight()">
+            Turn ON
+        </button>
+
+    </div>
+
+    <script>
+        // Bulb images
+        var bulbOn = "bulb-on.svg";
+        var bulbOff = "bulb-off.svg";
+
+        // Initial status
+        var isOn = false;
+
+        // Switch light
+        function toggleLight() {
+
+            if (isOn == false) {
+                document.getElementById("bulb").src = bulbOn;
+                document.getElementById("status").innerHTML = "Status: ON";
+                document.getElementById("switch").innerHTML = "Turn OFF";
+
+                isOn = true;
+
+            } else {
+                document.getElementById("bulb").src = bulbOff;
+                document.getElementById("status").innerHTML = "Status: OFF";
+                document.getElementById("switch").innerHTML = "Turn ON";
+
+                isOn = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
