@@ -159,7 +159,6 @@ footer {
   }
 }
 
-/* Buttons */
 .btn,
 #menuBtn {
   border: 2px solid #6fb3a5;
@@ -189,7 +188,6 @@ footer {
   background: transparent;
 }
 
-/* Moving headline */
 .hero h1,
 .hero h1 + p {
   transition: translate 0.2s ease-out;
@@ -218,7 +216,6 @@ footer {
   }
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .btn,
   #menuBtn,
