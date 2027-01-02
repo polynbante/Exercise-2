@@ -1,7 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // MOBILE MENU
   const button = document.getElementById("menuBtn");
   const menu = document.getElementById("menu");
 
@@ -21,14 +20,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   }
 
-  // AUTOMATIC COPYRIGHT YEAR
   const year = document.getElementById("year");
 
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 
-  // HERO ANIMATION
   const hero = document.querySelector(".hero");
 
   if (!hero) return;
